@@ -1,0 +1,334 @@
+
+### 1- on KVM host install packages "OpenIPMI", "qemu-ovmf-x86_64" and "ipmitool"
+
+
+### 2- create and define new KVM networks
+
+`# cat ovs-hos1-bmc.xml`
+
+ <network>
+   <name>ovs-hos1-bmc</name>
+   <uuid>6bb3adf4-ca2c-4098-b213-24843dfa681a</uuid>
+   <forward mode='bridge'/>
+   <bridge name='ovs-hos1-bmc'/>
+   <virtualport type='openvswitch'/>
+ </network>
+
+---
+
+`# cat ovs-hos1.xml`
+
+ <network>
+   <name>ovs-hos1</name>
+   <uuid>eef186db-9d7d-4032-bd12-521eccc3e149</uuid>
+   <forward mode='bridge'/>
+   <bridge name='ovs-hos1'/>
+   <virtualport type='openvswitch'/>
+ </network>
+
+
+### 3- create new openvswitch bridges
+
+`# ovs-vsctl add-br ovs-hos1-bmc`
+
+`# ovs-vsctl add-br ovs-hos1`
+
+
+### 4- create persistent openvswitch bridge configurations
+
+`# cat /etc/sysconfig/network/ifcfg-ovs-hos1-bmc`
+
+ STARTMODE='auto'
+ BOOTPROTO='static'
+ OVS_BRIDGE='yes'
+ OVS_BRIDGE_PORT_DEVICE='em4'
+ BROADCAST=''
+ ETHTOOL_OPTIONS=''
+ IPADDR='192.168.8.1/24'
+ IPADDR_1='192.168.8.11/24'
+ IPADDR_2='192.168.8.12/24'
+ IPADDR_3='192.168.8.13/24'
+ IPADDR_4='192.168.8.14/24'
+ IPADDR_5='192.168.8.15/24'
+ IPADDR_6='192.168.8.16/24'
+ IPADDR_7='192.168.8.17/24'
+ IPADDR_8='192.168.8.18/24'
+ IPADDR_9='192.168.8.19/24'
+ IPADDR_10='192.168.8.20/24'
+ MTU=''
+ NAME=''
+ NETWORK=''
+ REMOTE_IPADDR=''
+
+
+`# cat /etc/sysconfig/network/ifcfg-ovs-hos1`
+ 
+ STARTMODE='auto'
+ BOOTPROTO='static'
+ OVS_BRIDGE='yes'
+ OVS_BRIDGE_PORT_DEVICE='em3'
+ BROADCAST=''
+ ETHTOOL_OPTIONS=''
+ IPADDR='192.168.10.1/24'
+ MTU=''
+ NAME=''
+ NETWORK=''
+ REMOTE_IPADDR=''
+
+
+### 5- activate openvswitch bridges
+
+`# systemctl restart wicked.service`
+
+
+### 6- create virtual HPE nodes - based on "entry-scale-kvm-ceph" input model
+
+ 1x Deployer node:
+ CPU: 2
+ RAM: 8 GB
+ DISK: 1x 600 GB (QCOW2)
+ NETWORK: 4x Intel e1000
+
+ 3x Controller nodes:
+ CPU: 2
+ RAM: 32 GB
+ DISK: 3x 600 GB (QCOW2)
+ NETWORK: 2x Intel e1000
+
+ 3x OSD nodes:
+ CPU: 2
+ RAM: 4 GB
+ DISK: 7x 600 GB (QCOW2)
+ NETWORK: 2x Intel e1000
+
+ 2x RGW nodes:
+ CPU: 2
+ RAM: 4 GB
+ DISK: 2x 600 GB (QCOW2)
+ NETWORK: 2x Intel e1000
+
+ 1x Compute node:
+ CPU: 2
+ RAM: 8 GB
+ DISK: 2x 600 GB (QCOW2)
+ NETWORK: 2x Intel e1000
+
+---
+
+sample "Controller" node dumpxml output:
+
+ <domain type='kvm' id='65' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
+  <name>hos-02</name>
+  <uuid>29a6ead3-c34f-4072-8b42-0bf3aa3038bc</uuid>
+  <memory unit='KiB'>33554432</memory>
+  <currentMemory unit='KiB'>33554432</currentMemory>
+  <vcpu placement='static'>2</vcpu>
+  <resource>
+    <partition>/machine</partition>
+  </resource>
+  <os>
+    <type arch='x86_64' machine='pc-q35-2.9'>hvm</type>
+    <loader readonly='yes' type='pflash'>/usr/share/qemu/ovmf-x86_64-code.bin</loader>
+    <nvram>/data/kvm/images/hos-4/hos-02_VARS.fd</nvram>
+    <boot dev='hd'/>
+    <boot dev='network'/>
+    <boot dev='cdrom'/>
+    <bootmenu enable='yes'/>
+  </os>
+  <features>
+    <acpi/>
+    <apic/>
+    <pae/>
+    <vmport state='off'/>
+  </features>
+  <cpu mode='custom' match='exact' check='full'>
+    <model fallback='forbid'>Broadwell</model>
+    <feature policy='require' name='vme'/>
+    <feature policy='require' name='f16c'/>
+    <feature policy='require' name='rdrand'/>
+    <feature policy='require' name='hypervisor'/>
+    <feature policy='require' name='arat'/>
+    <feature policy='require' name='xsaveopt'/>
+    <feature policy='require' name='abm'/>
+  </cpu>
+  <clock offset='utc'>
+    <timer name='rtc' tickpolicy='catchup'/>
+    <timer name='pit' tickpolicy='delay'/>
+    <timer name='hpet' present='no'/>
+  </clock>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>restart</on_crash>
+  <pm>
+    <suspend-to-mem enabled='no'/>
+    <suspend-to-disk enabled='no'/>
+  </pm>
+  <devices>
+    <emulator>/usr/bin/qemu-kvm</emulator>
+    <disk type='file' device='cdrom'>
+      <driver name='qemu' type='raw'/>
+      <source file='/data/iso/hos-4/hos-4.0.6_03-2707.iso'/>
+      <backingStore/>
+      <target dev='sdc' bus='sata'/>
+      <readonly/>
+      <alias name='sata0-0-2'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='2'/>
+    </disk>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='/data/kvm/images/hos-4/hos-02-1.qcow2'/>
+      <backingStore/>
+      <target dev='sda' bus='scsi'/>
+      <serial>1</serial>
+      <alias name='scsi0-0-0-0'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='0'/>
+    </disk>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='/data/kvm/images/hos-4/hos-02-2.qcow2'/>
+      <backingStore/>
+      <target dev='sdb' bus='scsi'/>
+      <serial>2</serial>
+      <alias name='scsi0-0-0-1'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='1'/>
+    </disk>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='/data/kvm/images/hos-4/hos-02-3.qcow2'/>
+      <backingStore/>
+      <target dev='sdd' bus='scsi'/>
+      <serial>3</serial>
+      <alias name='scsi0-0-0-3'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='3'/>
+    </disk>
+    <controller type='pci' index='0' model='pcie-root'>
+      <alias name='pcie.0'/>
+    </controller>
+    <controller type='pci' index='1' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='1' port='0x8'/>
+      <alias name='pci.1'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x0' multifunction='on'/>
+    </controller>
+    <controller type='pci' index='2' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='2' port='0xa'/>
+      <alias name='pci.2'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x2'/>
+    </controller>
+    <controller type='pci' index='3' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='3' port='0x9'/>
+      <alias name='pci.3'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x1'/>
+    </controller>
+    <controller type='pci' index='4' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='4' port='0xb'/>
+      <alias name='pci.4'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x3'/>
+    </controller>
+    <controller type='pci' index='5' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='5' port='0xc'/>
+      <alias name='pci.5'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x4'/>
+    </controller>
+    <controller type='pci' index='6' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='6' port='0xd'/>
+      <alias name='pci.6'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x5'/>
+    </controller>
+    <controller type='pci' index='7' model='pcie-root-port'>
+      <model name='pcie-root-port'/>
+      <target chassis='7' port='0xe'/>
+      <alias name='pci.7'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x6'/>
+    </controller>
+    <controller type='pci' index='8' model='dmi-to-pci-bridge'>
+      <model name='i82801b11-bridge'/>
+      <alias name='pci.8'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x1e' function='0x0'/>
+    </controller>
+    <controller type='pci' index='9' model='pci-bridge'>
+      <model name='pci-bridge'/>
+      <target chassisNr='9'/>
+      <alias name='pci.9'/>
+      <address type='pci' domain='0x0000' bus='0x08' slot='0x00' function='0x0'/>
+    </controller>
+    <controller type='scsi' index='0' model='virtio-scsi'>
+      <alias name='scsi0'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x04' function='0x0'/>
+    </controller>
+    <controller type='usb' index='0' model='nec-xhci'>
+      <alias name='usb'/>
+      <address type='pci' domain='0x0000' bus='0x02' slot='0x00' function='0x0'/>
+    </controller>
+    <controller type='sata' index='0'>
+      <alias name='ide'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x1f' function='0x2'/>
+    </controller>
+    <interface type='bridge'>
+      <mac address='52:54:00:57:95:12'/>
+      <source bridge='ovs-hos1'/>
+      <virtualport type='openvswitch'>
+        <parameters interfaceid='e463e512-80c1-467f-acf6-ad6aba693be1'/>
+      </virtualport>
+      <target dev='hos-n2-1'/>
+      <model type='e1000'/>
+      <alias name='net0'/>
+      <address type='pci' domain='0x0000' bus='0x09' slot='0x02' function='0x0'/>
+    </interface>
+    <interface type='bridge'>
+      <mac address='52:54:00:7c:66:db'/>
+      <source bridge='ovs-hos1'/>
+      <virtualport type='openvswitch'>
+        <parameters interfaceid='ac02e6a3-8c85-43cc-9a2a-edab30a10353'/>
+      </virtualport>
+      <target dev='hos-n2-2'/>
+      <model type='e1000'/>
+      <alias name='net1'/>
+      <address type='pci' domain='0x0000' bus='0x09' slot='0x03' function='0x0'/>
+    </interface>
+    <interface type='bridge'>
+      <mac address='52:54:00:5b:69:87'/>
+      <source network='ovs-br1' bridge='ovs-br1'/>
+      <virtualport type='openvswitch'>
+        <parameters interfaceid='7d0ca6e2-b314-4f2f-9f3f-0123ec07d8f8'/>
+      </virtualport>
+      <target dev='vnet12'/>
+      <model type='e1000'/>
+      <alias name='net2'/>
+      <address type='pci' domain='0x0000' bus='0x09' slot='0x04' function='0x0'/>
+    </interface>
+    <input type='mouse' bus='ps2'>
+      <alias name='input0'/>
+    </input>
+    <input type='keyboard' bus='ps2'>
+      <alias name='input1'/>
+    </input>
+    <graphics type='vnc' port='5909' autoport='yes' listen='127.0.0.1'>
+      <listen type='address' address='127.0.0.1'/>
+    </graphics>
+    <video>
+      <model type='vmvga' vram='16384' heads='1' primary='yes'/>
+      <alias name='video0'/>
+      <address type='pci' domain='0x0000' bus='0x09' slot='0x01' function='0x0'/>
+    </video>
+    <memballoon model='virtio'>
+      <stats period='5'/>
+      <alias name='balloon0'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x05' function='0x0'/>
+    </memballoon>
+  </devices>
+  <seclabel type='none' model='none'/>
+  <qemu:commandline>
+    <qemu:arg value='-chardev'/>
+    <qemu:arg value='socket,id=ipmi0,host=0.0.0.0,port=60012,reconnect=10'/>
+    <qemu:arg value='-device'/>
+    <qemu:arg value='ipmi-bmc-extern,id=bmc0,chardev=ipmi0'/>
+    <qemu:arg value='-device'/>
+    <qemu:arg value='isa-ipmi-bt,bmc=bmc0'/>
+  </qemu:commandline>
+ </domain>
