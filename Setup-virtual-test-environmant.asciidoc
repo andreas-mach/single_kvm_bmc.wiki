@@ -59,6 +59,8 @@ External network
 
 `# virsh net-autostart /etc/libvirt/qemu/networks/ovs-br1`
 
+---
+
 `# virsh net-start /etc/libvirt/qemu/networks/ovs-hos1-bmc`
 
 `# virsh net-start /etc/libvirt/qemu/networks/ovs-hos1`
