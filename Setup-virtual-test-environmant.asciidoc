@@ -6,6 +6,8 @@
 
 ### 2- create and define new KVM networks
 
+IPMI network
+
 `# cat ovs-hos1-bmc.xml`
 
  <network>
@@ -17,6 +19,8 @@
 
 ---
 
+Management network
+
 `# cat ovs-hos1.xml`
 
  <network>
@@ -26,9 +30,53 @@
    <virtualport type='openvswitch'/>
  </network>
 
+---
+
+External network
+
+`# cat ovs-br1.xml`
+
+ <network>
+   <name>ovs-br1</name>
+   <forward mode='bridge'/>
+   <bridge name='ovs-br1'/>
+   <virtualport type='openvswitch'/>
+ </network>
+
+---
+
 `# virsh net-define /etc/libvirt/qemu/networks/ovs-hos1-bmc.xml`
 
 `# virsh net-define /etc/libvirt/qemu/networks/ovs-hos1.xml`
+
+`# virsh net-define /etc/libvirt/qemu/networks/ovs-br1.xml`
+
+---
+
+`# virsh net-autostart /etc/libvirt/qemu/networks/ovs-hos1-bmc`
+
+`# virsh net-autostart /etc/libvirt/qemu/networks/ovs-hos1`
+
+`# virsh net-autostart /etc/libvirt/qemu/networks/ovs-br1`
+
+`# virsh net-start /etc/libvirt/qemu/networks/ovs-hos1-bmc`
+
+`# virsh net-start /etc/libvirt/qemu/networks/ovs-hos1`
+
+`# virsh net-start /etc/libvirt/qemu/networks/ovs-br1`
+
+---
+
+verify networks:
+
+`# virsh net-list`
+
+ Name                 State      Autostart     Persistent
+ ---------------------------------------------------------
+ ovs-br1              active     yes           yes
+ ovs-hos1             active     yes           yes
+ ovs-hos1-bmc         active     yes           yes BOOTPROTO='static'
+
 
 ### 3- create new openvswitch bridges
 
