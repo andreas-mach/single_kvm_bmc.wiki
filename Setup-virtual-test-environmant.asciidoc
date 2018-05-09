@@ -86,6 +86,8 @@ verify networks:
 
 `# ovs-vsctl add-br ovs-hos1`
 
+`# ovs-vsctl add-br ovs-br1`
+
 
 ### 4- create persistent openvswitch bridge configurations
 
@@ -127,6 +129,21 @@ verify networks:
  NAME=''
  NETWORK=''
  REMOTE_IPADDR=''
+
+`# cat /etc/sysconfig/network/ifcfg-ovs-br1`
+
+ STARTMODE='auto'
+ BOOTPROTO='dhcp'
+ OVS_BRIDGE='yes'
+ OVS_BRIDGE_PORT_DEVICE_1='em1'
+ BROADCAST=''
+ ETHTOOL_OPTIONS=''
+ IPADDR=''
+ MTU=''
+ NAME=''
+ NETWORK=''
+ REMOTE_IPADDR=''
+
 
 
 ### 5- activate openvswitch bridges
