@@ -10,7 +10,6 @@
 
  <network>
    <name>ovs-hos1-bmc</name>
-   <uuid>6bb3adf4-ca2c-4098-b213-24843dfa681a</uuid>
    <forward mode='bridge'/>
    <bridge name='ovs-hos1-bmc'/>
    <virtualport type='openvswitch'/>
@@ -22,7 +21,6 @@
 
  <network>
    <name>ovs-hos1</name>
-   <uuid>eef186db-9d7d-4032-bd12-521eccc3e149</uuid>
    <forward mode='bridge'/>
    <bridge name='ovs-hos1'/>
    <virtualport type='openvswitch'/>
