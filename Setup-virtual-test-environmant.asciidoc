@@ -83,7 +83,7 @@
 `# systemctl restart wicked.service`
 
 
-### 6- create virtual HPE nodes - based on "entry-scale-kvm-ceph" input model
+### 6- create virtual HPE nodes - based on requirements of "entry-scale-kvm-ceph" input model
 
  1x Deployer node:
  CPU: 2
