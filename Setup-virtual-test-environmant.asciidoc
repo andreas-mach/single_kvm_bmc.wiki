@@ -8,7 +8,7 @@
 
 IPMI network
 
-`# cat ovs-hos1-bmc.xml`
+`# cat /etc/libvirt/qemu/networks/ovs-hos1-bmc.xml`
 
  <network>
    <name>ovs-hos1-bmc</name>
@@ -21,7 +21,7 @@ IPMI network
 
 Management network
 
-`# cat ovs-hos1.xml`
+`# cat /etc/libvirt/qemu/networks/ovs-hos1.xml`
 
  <network>
    <name>ovs-hos1</name>
@@ -34,7 +34,7 @@ Management network
 
 External network
 
-`# cat ovs-br1.xml`
+`# cat /etc/libvirt/qemu/networks/ovs-br1.xml`
 
  <network>
    <name>ovs-br1</name>
