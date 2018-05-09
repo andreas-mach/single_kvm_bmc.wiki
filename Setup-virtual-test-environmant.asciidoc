@@ -26,6 +26,9 @@
    <virtualport type='openvswitch'/>
  </network>
 
+`# virsh net-define /etc/libvirt/qemu/networks/ovs-hos1-bmc.xml`
+
+`# virsh net-define /etc/libvirt/qemu/networks/ovs-hos1.xml`
 
 ### 3- create new openvswitch bridges
 
