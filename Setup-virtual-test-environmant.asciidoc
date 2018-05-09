@@ -75,7 +75,7 @@ verify networks:
  ---------------------------------------------------------
  ovs-br1              active     yes           yes
  ovs-hos1             active     yes           yes
- ovs-hos1-bmc         active     yes           yes BOOTPROTO='static'
+ ovs-hos1-bmc         active     yes           yes
 
 
 ### 3- create new openvswitch bridges
