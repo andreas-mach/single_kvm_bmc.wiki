@@ -156,7 +156,6 @@ verify networks:
 general steps:
 
 - create and define KVM domains 
-- create new vBMC devices using "single_kvm_bmc" script
 
  1x Deployer node:
  CPU: 2
@@ -366,18 +365,7 @@ sample "Controller" node dumpxml output:
       <alias name='net1'/>
       <address type='pci' domain='0x0000' bus='0x09' slot='0x03' function='0x0'/>
     </interface>
-    <interface type='bridge'>
-      <mac address='52:54:00:5b:69:87'/>
-      <source network='ovs-br1' bridge='ovs-br1'/>
-      <virtualport type='openvswitch'>
-        <parameters interfaceid='7d0ca6e2-b314-4f2f-9f3f-0123ec07d8f8'/>
-      </virtualport>
-      <target dev='vnet12'/>
-      <model type='e1000'/>
-      <alias name='net2'/>
-      <address type='pci' domain='0x0000' bus='0x09' slot='0x04' function='0x0'/>
-    </interface>
-    <input type='mouse' bus='ps2'>
+     <input type='mouse' bus='ps2'>
       <alias name='input0'/>
     </input>
     <input type='keyboard' bus='ps2'>
@@ -407,3 +395,17 @@ sample "Controller" node dumpxml output:
     <qemu:arg value='isa-ipmi-bt,bmc=bmc0'/>
   </qemu:commandline>
  </domain>
+
+- create new vBMC using IP addresses from step 4 network "ifcfg-ovs-hos1-bmc" running "single_kvm_bmc" script
+
+example:
+
+`# ./single_kvm_bmc.py`
+
+  Please enter KVM domain name: hos-02
+  Please enter KVM domain BMC IP address: 192.168.8.12
+  Please enter KVM domain BMC username: root
+  Please enter KVM domain BMC user password: hos
+ --------------------------------------------------------------------------------------------------------
+ <snip>
+
