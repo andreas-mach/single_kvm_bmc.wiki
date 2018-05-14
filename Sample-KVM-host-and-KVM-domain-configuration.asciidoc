@@ -155,8 +155,8 @@ verify networks:
 
 general steps:
 
-- create and define KVM domain 
-- create new BMC device using "single_kvm_bmc" script
+- create and define KVM domains 
+- create new vBMC devices using "single_kvm_bmc" script
 
  1x Deployer node:
  CPU: 2
