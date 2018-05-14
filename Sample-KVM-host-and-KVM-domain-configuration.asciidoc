@@ -155,7 +155,8 @@ verify networks:
 
 general steps:
 
-- create and define KVM domains 
+- create and define KVM domains
+- verify if you can start new KVM domain
 
  1x Deployer node:
  CPU: 2
