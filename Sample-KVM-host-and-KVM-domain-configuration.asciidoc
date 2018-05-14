@@ -153,6 +153,11 @@ verify networks:
 
 ### 6- create virtual HPE nodes - based on requirements of "entry-scale-kvm-ceph" input model
 
+general steps:
+
+- create and define KVM domain 
+- create new BMC device using "single_kvm_bmc" script
+
  1x Deployer node:
  CPU: 2
  RAM: 8 GB
