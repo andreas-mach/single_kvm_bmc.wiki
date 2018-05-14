@@ -396,7 +396,9 @@ sample "Controller" node dumpxml output:
   </qemu:commandline>
  </domain>
 
+
 - create new vBMC using IP addresses from step 4 network "ifcfg-ovs-hos1-bmc" running "single_kvm_bmc" script
+
 
 example:
 
