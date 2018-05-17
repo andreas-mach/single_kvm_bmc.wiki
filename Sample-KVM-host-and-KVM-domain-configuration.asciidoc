@@ -1,3 +1,6 @@
+---
+# KVM HOST SETUP
+---
 
 ### 1- on KVM host install the following packages:
 
@@ -150,8 +153,10 @@ verify networks:
 
 `# systemctl restart wicked.service`
 
-
-### 6- create virtual HPE nodes - based on requirements of "entry-scale-kvm-ceph" input model
+---
+# KVM DOMAIN SETUP
+---
+### 1- create virtual HPE nodes - based on requirements of "entry-scale-kvm-ceph" input model
 
 general steps:
 
