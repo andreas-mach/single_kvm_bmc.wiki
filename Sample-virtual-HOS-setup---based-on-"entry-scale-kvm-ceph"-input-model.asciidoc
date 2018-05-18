@@ -1,6 +1,5 @@
 ---
 # KVM HOST SETUP
----
 
 ### 1- on KVM host install the following packages:
 
@@ -155,8 +154,8 @@ verify networks:
 
 ---
 # KVM DOMAIN SETUP
----
-### 1- create virtual HPE nodes - based on requirements of "entry-scale-kvm-ceph" input model
+
+### 1- create nodes - based on requirements of "entry-scale-kvm-ceph" input model
 used input model: https://github.com/andreas-mach/single_kvm_bmc/tree/master/input-model_entry-scale-kvm-ceph/my_cloud
 
 general steps:
