@@ -166,7 +166,7 @@ general steps:
 
  1x Deployer node:
  CPU: 2
- RAM: 8 GB
+ RAM: 4 GB
  DISK: 1x 600 GB (QCOW2)
  NETWORK: 4x Intel e1000
 
