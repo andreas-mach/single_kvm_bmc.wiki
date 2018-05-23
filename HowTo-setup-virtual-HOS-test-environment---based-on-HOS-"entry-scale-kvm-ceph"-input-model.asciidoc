@@ -63,11 +63,11 @@ External network
 
 ---
 
-`# virsh net-start /etc/libvirt/qemu/networks/ovs-hos1-bmc`
+`# virsh net-start ovs-hos1-bmc`
 
-`# virsh net-start /etc/libvirt/qemu/networks/ovs-hos1`
+`# virsh net-start ovs-hos1`
 
-`# virsh net-start /etc/libvirt/qemu/networks/ovs-br1`
+`# virsh net-start ovs-br1`
 
 ---
 
