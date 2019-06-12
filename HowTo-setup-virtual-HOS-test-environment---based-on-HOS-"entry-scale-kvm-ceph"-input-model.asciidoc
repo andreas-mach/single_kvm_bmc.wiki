@@ -85,10 +85,14 @@ verify networks:
 ### 3- start openvswitch services and create new openvswitch bridges
 
 `# systemctl start ovs-vswitchd.service`
+
 `# systemctl start ovs-vswitchd.service`
 
+
 `# ovs-vsctl add-br ovs-hos1-bmc`
+
 `# ovs-vsctl add-br ovs-hos1`
+
 `# ovs-vsctl add-br ovs-br1`
 
 
