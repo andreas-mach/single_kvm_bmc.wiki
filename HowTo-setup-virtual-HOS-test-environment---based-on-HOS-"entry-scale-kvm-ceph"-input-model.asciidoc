@@ -139,7 +139,7 @@ verify networks:
  STARTMODE='auto'
  BOOTPROTO='dhcp'
  OVS_BRIDGE='yes'
- OVS_BRIDGE_PORT_DEVICE_1='<physical network interface for external connection>'
+ OVS_BRIDGE_PORT_DEVICE_1='<unused physical network interface for external connection>'
  BROADCAST=''
  ETHTOOL_OPTIONS=''
  IPADDR=''
