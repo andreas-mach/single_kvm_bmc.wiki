@@ -86,9 +86,6 @@ verify networks:
 
 `# systemctl start ovs-vswitchd.service`
 
-`# systemctl start ovs-vswitchd.service`
-
-
 `# ovs-vsctl add-br ovs-hos1-bmc`
 
 `# ovs-vsctl add-br ovs-hos1`
