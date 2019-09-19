@@ -3,7 +3,7 @@
 
 ### 1- on KVM host install the following packages:
 
-`# zypper in git-core ipmitool libvirt-client OpenIPMI openvswitch qemu-ovmf-x86_64`
+`# zypper in git-core ipmitool libvirt-client OpenIPMI openvswitch qemu-ovmf-x86_64 qemu-kvm`
 
 
 ### 2- create and define new KVM networks
