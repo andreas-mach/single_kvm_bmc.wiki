@@ -355,7 +355,7 @@ sample "Controller" node dumpxml output:
     </controller>
     <interface type='bridge'>
       <mac address='52:54:00:57:95:12'/>
-      <source bridge='ovs-hos1'/>
+      <source bridge='ovs-hos'/>
       <virtualport type='openvswitch'>
         <parameters interfaceid='e463e512-80c1-467f-acf6-ad6aba693be1'/>
       </virtualport>
@@ -366,7 +366,7 @@ sample "Controller" node dumpxml output:
     </interface>
     <interface type='bridge'>
       <mac address='52:54:00:7c:66:db'/>
-      <source bridge='ovs-hos1'/>
+      <source bridge='ovs-hos'/>
       <virtualport type='openvswitch'>
         <parameters interfaceid='ac02e6a3-8c85-43cc-9a2a-edab30a10353'/>
       </virtualport>
@@ -408,7 +408,7 @@ sample "Controller" node dumpxml output:
 
 ---
 
-- create new vBMC for all KVM domains using IP address from step 4 network "ifcfg-ovs-hos1-bmc" running "single_kvm_bmc" script
+- create new vBMC for all KVM domains using IP address from step 4 network "ifcfg-ovs-hos-bmc" running "single_kvm_bmc" script
 
 
 example:
