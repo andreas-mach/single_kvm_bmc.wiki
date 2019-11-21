@@ -10,12 +10,12 @@
 
 IPMI network
 
-`# cat /etc/libvirt/qemu/networks/ovs-hos-bmc.xml`
+`# cat /etc/libvirt/qemu/networks/ovs-bmc.xml`
 
  <network>
-   <name>ovs-hos-bmc</name>
+   <name>ovs-bmc</name>
    <forward mode='bridge'/>
-   <bridge name='ovs-hos-bmc'/>
+   <bridge name='ovs-bmc'/>
    <virtualport type='openvswitch'/>
  </network>
 
@@ -23,12 +23,12 @@ IPMI network
 
 Management network
 
-`# cat /etc/libvirt/qemu/networks/ovs-hos.xml`
+`# cat /etc/libvirt/qemu/networks/ovs-int.xml`
 
  <network>
-   <name>ovs-hos</name>
+   <name>ovs-int</name>
    <forward mode='bridge'/>
-   <bridge name='ovs-hos'/>
+   <bridge name='ovs-int'/>
    <virtualport type='openvswitch'/>
  </network>
 
@@ -47,25 +47,25 @@ External network
 
 ---
 
-`# virsh net-define /etc/libvirt/qemu/networks/ovs-hos-bmc.xml`
+`# virsh net-define /etc/libvirt/qemu/networks/ovs-bmc.xml`
 
-`# virsh net-define /etc/libvirt/qemu/networks/ovs-hos.xml`
+`# virsh net-define /etc/libvirt/qemu/networks/ovs-int.xml`
 
 `# virsh net-define /etc/libvirt/qemu/networks/ovs-ext.xml`
 
 ---
 
-`# virsh net-autostart ovs-hos-bmc`
+`# virsh net-autostart ovs-bmc`
 
-`# virsh net-autostart ovs-hos`
+`# virsh net-autostart ovs-int`
 
 `# virsh net-autostart ovs-ext`
 
 ---
 
-`# virsh net-start ovs-hos-bmc`
+`# virsh net-start ovs-bmc`
 
-`# virsh net-start ovs-hos`
+`# virsh net-start ovs-int`
 
 `# virsh net-start ovs-ext`
 
@@ -78,8 +78,8 @@ verify networks:
  Name                 State      Autostart     Persistent
  ---------------------------------------------------------
  ovs-ext              active     yes           yes
- ovs-hos              active     yes           yes
- ovs-hos-bmc          active     yes           yes
+ ovs-int              active     yes           yes
+ ovs-bmc              active     yes           yes
 
 
 ### 3- start "openvswitch" service and create new openvswitch bridges
@@ -88,16 +88,16 @@ verify networks:
 
 `# systemctl start openvswitch.service`
 
-`# ovs-vsctl add-br ovs-hos-bmc`
+`# ovs-vsctl add-br ovs-bmc`
 
-`# ovs-vsctl add-br ovs-hos`
+`# ovs-vsctl add-br ovs-int`
 
 `# ovs-vsctl add-br ovs-ext`
 
 
 ### 4- create persistent openvswitch bridge configurations
 
-`# cat /etc/sysconfig/network/ifcfg-ovs-hos-bmc`
+`# cat /etc/sysconfig/network/ifcfg-ovs-bmc`
 
  STARTMODE='auto'
  BOOTPROTO='static'
@@ -122,7 +122,7 @@ verify networks:
  REMOTE_IPADDR=''
 
 
-`# cat /etc/sysconfig/network/ifcfg-ovs-hos`
+`# cat /etc/sysconfig/network/ifcfg-ovs-int`
  
  STARTMODE='auto'
  BOOTPROTO='static'
@@ -355,7 +355,7 @@ sample "Controller" node dumpxml output:
     </controller>
     <interface type='bridge'>
       <mac address='52:54:00:57:95:12'/>
-      <source bridge='ovs-hos'/>
+      <source bridge='ovs-int'/>
       <virtualport type='openvswitch'>
         <parameters interfaceid='e463e512-80c1-467f-acf6-ad6aba693be1'/>
       </virtualport>
@@ -366,7 +366,7 @@ sample "Controller" node dumpxml output:
     </interface>
     <interface type='bridge'>
       <mac address='52:54:00:7c:66:db'/>
-      <source bridge='ovs-hos'/>
+      <source bridge='ovs-int'/>
       <virtualport type='openvswitch'>
         <parameters interfaceid='ac02e6a3-8c85-43cc-9a2a-edab30a10353'/>
       </virtualport>
@@ -408,7 +408,7 @@ sample "Controller" node dumpxml output:
 
 ---
 
-- create new vBMC for all KVM domains using IP address from step 4 network "ifcfg-ovs-hos-bmc" running "single_kvm_bmc" script
+- create new vBMC for all KVM domains using IP address from step 4 network "ifcfg-ovs-bmc" running "single_kvm_bmc" script
 
 
 example:
