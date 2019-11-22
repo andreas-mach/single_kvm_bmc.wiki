@@ -182,7 +182,7 @@ general steps:
  3x OSD nodes:
  CPU: 2
  RAM: 4 GB
- DISK: 7x 600 GB (QCOW2)
+ DISK: 3x 600 GB (QCOW2)
  NETWORK: 2x Intel e1000
 
  2x RGW nodes:
@@ -253,10 +253,10 @@ sample "Controller" node dumpxml output:
       <driver name='qemu' type='raw'/>
       <source file='/data/iso/hos-4/hos-4.0.6_03-2707.iso'/>
       <backingStore/>
-      <target dev='sdc' bus='sata'/>
+      <target dev='sdd' bus='sata'/>
       <readonly/>
       <alias name='sata0-0-2'/>
-      <address type='drive' controller='0' bus='0' target='0' unit='2'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='3'/>
     </disk>
     <disk type='file' device='disk'>
       <driver name='qemu' type='qcow2'/>
@@ -280,10 +280,10 @@ sample "Controller" node dumpxml output:
       <driver name='qemu' type='qcow2'/>
       <source file='/data/kvm/images/hos-4/hos-02-3.qcow2'/>
       <backingStore/>
-      <target dev='sdd' bus='scsi'/>
+      <target dev='sdc' bus='scsi'/>
       <serial>3</serial>
       <alias name='scsi0-0-0-3'/>
-      <address type='drive' controller='0' bus='0' target='0' unit='3'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='2'/>
     </disk>
     <controller type='pci' index='0' model='pcie-root'>
       <alias name='pcie.0'/>
