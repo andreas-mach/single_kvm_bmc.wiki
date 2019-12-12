@@ -1,5 +1,5 @@
 ---
-# KVM HOST SETUP (based on SLES 12 SP3)
+# KVM HOST SETUP
 
 ### 1- on KVM host install the following packages:
 
