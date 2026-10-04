@@ -1,6 +1,6 @@
 ---
 
-HowTo setup virtual Helion OpenStack test environment "entry scale kvm ceph" input model
+HowTo setup virtual Helion OpenStack test environment - Based on "entry scale kvm ceph" input model
 
 # KVM HOST SETUP
 
